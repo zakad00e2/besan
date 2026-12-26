@@ -210,6 +210,16 @@
   content: "";
 }
 
+@media (max-width: 639px) {
+  .workshop-promo-snow {
+    opacity: 0.4;
+  }
+
+  .workshop-promo-snow__flake:nth-of-type(even) {
+    visibility: hidden;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .workshop-promo-snow__drift::before {
     animation: workshop-promo-snow-drift 5s linear infinite;
