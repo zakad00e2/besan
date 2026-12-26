@@ -156,6 +156,83 @@
 .arabic-ui-heading { font-family: "Thmanyah Sans", ui-sans-serif, system-ui, sans-serif; font-weight: 500; letter-spacing: 0; }
 .language-switch-arabic { font-family: "Thmanyah Serif Display", "Thmanyah Sans", ui-serif, serif; font-weight: 500; }
 
+.workshop-promo-snow {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  pointer-events: none;
+}
+
+.workshop-promo-snow__flake {
+  position: relative;
+  color: #fff1db;
+  font-family: "Segoe UI Symbol", "Apple Symbols", sans-serif;
+  font-size: 0.7rem;
+  line-height: 1;
+  opacity: 0.64;
+}
+
+.workshop-promo-snow__flake::before {
+  content: "❄︎";
+}
+
+.workshop-promo-snow__flake:nth-of-type(odd) {
+  font-size: 0.55rem;
+  translate: 0 -0.35rem;
+}
+
+.workshop-promo-snow__flake:nth-of-type(3n) {
+  font-size: 0.85rem;
+  translate: 0 0.3rem;
+}
+
+.workshop-promo-snow__drift {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0.7;
+}
+
+.workshop-promo-snow__drift::before {
+  --snow-tile-height: 3.125rem;
+  position: absolute;
+  inset: calc(-1 * var(--snow-tile-height)) 0 0;
+  background-image:
+    radial-gradient(circle at 14px 22px, #fff6e4a6 1px, transparent 1.7px),
+    radial-gradient(circle at 37px 34px, #fff6e47a 0.8px, transparent 1.5px),
+    radial-gradient(circle at 60px 12px, #fff6e4c2 1.2px, transparent 1.9px),
+    radial-gradient(circle at 82px 29px, #fff6e47a 0.8px, transparent 1.5px),
+    radial-gradient(circle at 106px 47px, #fff6e4a6 1px, transparent 1.7px);
+  background-size: 7.375rem var(--snow-tile-height);
+  content: "";
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .workshop-promo-snow__drift::before {
+    animation: workshop-promo-snow-drift 5s linear infinite;
+  }
+
+  .workshop-promo-snow__flake {
+    animation: workshop-promo-snow-fall 4.2s linear infinite;
+  }
+
+  .workshop-promo-snow__flake:nth-of-type(3n) {
+    animation-duration: 5.4s;
+  }
+}
+
+@keyframes workshop-promo-snow-drift {
+  to { translate: 0 var(--snow-tile-height); }
+}
+
+@keyframes workshop-promo-snow-fall {
+  0% { translate: -0.25rem -1.5rem; opacity: 0; }
+  20%, 80% { opacity: 0.64; }
+  100% { translate: 0.35rem 1.5rem; opacity: 0; }
+}
+
 .dashboard-app ::selection {
   background: rgb(124 58 237 / 0.16);
 }

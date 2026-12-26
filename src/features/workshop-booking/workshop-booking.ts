@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+export const workshopDiscountPercent = 10;
+
 export const workshopOptions = [
   { id: "pattern-foundation", name: "Pattern foundation" },
   { id: "mini-course", name: "Private mini course" },

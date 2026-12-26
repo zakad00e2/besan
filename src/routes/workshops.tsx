@@ -8,7 +8,11 @@ import { Reveal, SiteFooter, SiteNav } from "@/components/site-shell";
 import { PublicSite } from "@/features/site-language/public-site";
 import { useSiteLanguage } from "@/features/site-language/site-language";
 import { WorkshopBookingDialog } from "@/features/workshop-booking/workshop-booking-dialog";
-import { workshopOptions, type WorkshopOption } from "@/features/workshop-booking/workshop-booking";
+import {
+  workshopDiscountPercent,
+  workshopOptions,
+  type WorkshopOption,
+} from "@/features/workshop-booking/workshop-booking";
 import type { SiteLocale } from "@/features/seo/site-config";
 import { createSeoHead } from "@/features/seo/seo";
 
@@ -16,12 +20,6 @@ export const Route = createFileRoute("/workshops")({
   component: () => <WorkshopsPage locale="ar" />,
   head: () => createSeoHead("workshops", "ar"),
 });
-
-const firstWorkshopPrices = [
-  { label: "Basic workshop", value: "550₪" },
-  { label: "Second meeting", value: "800₪" },
-  { label: "Both workshops together", value: "1200₪" },
-];
 
 const miniCourseDays = [
   {
@@ -170,16 +168,53 @@ function BookingButton({
   );
 }
 
+function WorkshopPrice({ amount }: { amount: number }) {
+  const { locale } = useSiteLanguage();
+  const ar = locale === "ar";
+  const discountedAmount = (amount * (100 - workshopDiscountPercent)) / 100;
+
+  return (
+    <span dir="ltr" className="inline-flex items-baseline gap-3 font-serif">
+      <span className="sr-only">{ar ? "السعر الأصلي" : "Original price"}</span>
+      <del className="text-base text-muted-foreground">{amount}₪</del>
+      <span className="sr-only">{ar ? "السعر بعد الخصم" : "Sale price"}</span>
+      <span>{discountedAmount}₪</span>
+    </span>
+  );
+}
+
 function FirstWorkshop({ onBook }: { onBook: BookWorkshop }) {
   const { locale } = useSiteLanguage();
   const ar = locale === "ar";
-  const prices = ar
+  const steps = ar
     ? [
-        { label: "الورشة الأساسية", value: "550₪" },
-        { label: "اللقاء الثاني", value: "800₪" },
-        { label: "الورشتان معًا", value: "1200₪" },
+        {
+          title: "أخذ قياسات الجسم",
+          detail: "بتتعلّمي وين تحطّي شريط القياس وكيف تسجّلي القياسات بدقّة لتستخدميها في رسم الباترون.",
+        },
+        {
+          title: "تشكيل القصّة على المانيكان",
+          detail: "بتشتغلي على المانيكان وبتشوفي كيف بتتشكّل خطوط القصّة على الجسم قبل نقلها إلى الورق.",
+        },
+        {
+          title: "نقل القصّة إلى الورق",
+          detail: "بتنقلي الخطوط اللي حدّدتيها على المانيكان للورق، وبتحوّليها لباترون أساسي تقدري تشتغلي عليه لاحقًا.",
+        },
       ]
-    : firstWorkshopPrices;
+    : [
+        {
+          title: "Take body measurements",
+          detail: "Learn where to place the tape and how to record accurate measurements for your pattern.",
+        },
+        {
+          title: "Shape the design on a dress form",
+          detail: "Work on the dress form to see how the design lines follow the shape of the body before you transfer them to paper.",
+        },
+        {
+          title: "Transfer the design to paper",
+          detail: "Trace the lines from the dress form onto paper to create a basic pattern you can work from later.",
+        },
+      ];
   return (
     <section className="mx-auto max-w-[1400px] px-6 pb-20 pt-10 md:px-10 md:pb-28 md:pt-14">
       <div className="grid grid-cols-1 gap-12 md:grid-cols-[0.95fr_1.05fr] md:gap-20">
@@ -231,68 +266,36 @@ function FirstWorkshop({ onBook }: { onBook: BookWorkshop }) {
                     className="hidden shrink-0 lg:inline-flex lg:mt-0"
                   />
                 </div>
-                <ul className="mt-3 space-y-1 text-base leading-5 text-muted-foreground">
-                  <li className="flex gap-4">
-                    <span className="mt-2.5 h-px w-5 shrink-0 bg-foreground/60" />
-                    <span>
-                      {ar
-                        ? "كيفية أخذ قياسات الجسم بدقة وبأسلوب واضح وعملي."
-                        : "How to take accurate body measurements in a clear, practical way."}
-                    </span>
-                  </li>
-                  <li className="flex gap-4">
-                    <span className="mt-2.5 h-px w-5 shrink-0 bg-foreground/60" />
-                    <span>
-                      {ar
-                        ? "كيفية تشكيل القصة على المانيكان ونقلها إلى باترون ورقي."
-                        : "How to create a cut on the dress form and transfer it into a paper pattern."}
-                    </span>
-                  </li>
+                <ul className="mt-5 space-y-3 text-base leading-6 text-muted-foreground">
+                  {steps.map(({ title, detail }) => (
+                    <li key={title} className="flex gap-4">
+                      <span aria-hidden="true" className="mt-3 h-px w-5 shrink-0 bg-foreground/60" />
+                      <div>
+                        <p className="font-medium text-foreground">{title}</p>
+                        <p>{detail}</p>
+                      </div>
+                    </li>
+                  ))}
                 </ul>
-                <p className="mt-3 max-w-2xl text-base leading-5 text-muted-foreground">
+                <p className="mt-5 max-w-2xl text-base leading-6 text-muted-foreground">
                   {ar
-                    ? "في نهاية الورشة سيكون لديك باترون أساسي يمكنك الاحتفاظ به واستخدامه لاحقًا."
-                    : "By the end of the workshop, you will have a base pattern that you can keep and use later."}
+                    ? "بتطلعي من الورشة ومعك الباترون الورقي اللي عملتيه، وبتقدري ترجعي له كنقطة بداية لتجربة قصّات جديدة."
+                    : "You’ll leave with the paper pattern you made and can use it as a starting point for future designs."}
                 </p>
-              </article>
-            </Reveal>
-
-            <Reveal delay={100}>
-              <article className="mt-6">
-                <h4
-                  className={`leading-none tracking-tighter ${ar ? "text-xl md:text-2xl arabic-ui-heading" : "text-2xl md:text-3xl font-serif font-medium"}`}
-                >
-                  {ar ? "مهم" : "Important"}
-                </h4>
-                <div className="mt-3 space-y-2 text-base leading-6 text-muted-foreground">
-                  <p>
-                    {ar
-                      ? "توجد ورشة متابعة اختيارية ومكثفة. نكمل فيها من الباترون نفسه ونتعلم خياطة الكورسيه خطوة بخطوة."
-                      : "There is an optional follow-up workshop. It is intensive and focused: we continue from the same pattern and work through corset sewing step by step."}
-                  </p>
-                  <p>
-                    {ar
-                      ? "الورشة الثانية ليست إلزامية؛ يمكنك الانضمام للأولى فقط، أو إضافة اللقاء الثاني لمشاهدة المسار العملي الكامل من الباترون إلى القطعة النهائية."
-                      : "The second workshop is not required. You can join only the first one, or add the second meeting if you want to see the full practical process from pattern to finished structure."}
-                  </p>
-                </div>
               </article>
             </Reveal>
           </div>
 
           <Reveal delay={160}>
             <div>
-              {prices.map((price) => (
-                <div
-                  key={price.label}
-                  className="grid grid-cols-[1fr_auto] items-baseline gap-6 border-b border-foreground/30 py-2.5 last:border-b-0"
-                >
-                  <p className="text-base text-muted-foreground">{price.label}</p>
-                  <p dir="ltr" className="font-serif text-3xl tracking-tight">
-                    {price.value}
-                  </p>
-                </div>
-              ))}
+              <div className={ar ? "text-right" : ""}>
+                <p className="text-sm text-muted-foreground">
+                  {ar ? "سعر الورشة" : "Workshop price"}
+                </p>
+                <p className="mt-2 text-4xl">
+                  <WorkshopPrice amount={550} />
+                </p>
+              </div>
               <BookingButton workshop={patternFoundation} onBook={onBook} className="lg:hidden" />
             </div>
           </Reveal>
@@ -381,22 +384,11 @@ function MiniCourse({ onBook }: { onBook: BookWorkshop }) {
                 ))}
               </div>
             </div>
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div className={ar ? "text-right" : ""}>
-                <p className="text-sm text-muted-foreground">
-                  {ar ? "سعر الكورس" : "Course price"}
-                </p>
-                <p dir="ltr" className="mt-2 font-serif text-4xl">
-                  2700₪
-                </p>
-              </div>
-              <div>
-                <p className="text-sm leading-6 text-muted-foreground">
-                  {ar
-                    ? "تحصل المشاركات العائدات على خصم 10% من سعر الكورس عند التسجيل مرة أخرى."
-                    : "Returning participants receive 10% off the course price when registering again."}
-                </p>
-              </div>
+            <div className={ar ? "text-right" : ""}>
+              <p className="text-sm text-muted-foreground">{ar ? "سعر الكورس" : "Course price"}</p>
+              <p className="mt-2 text-4xl">
+                <WorkshopPrice amount={2700} />
+              </p>
             </div>
             <BookingButton workshop={miniCourse} onBook={onBook} className="lg:hidden" />
           </div>
@@ -497,20 +489,13 @@ function PrivateGathering({ onBook }: { onBook: BookWorkshop }) {
                 </div>
               </div>
             </div>
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div className={ar ? "text-right" : ""}>
-                <p className="text-sm text-muted-foreground">
-                  {ar ? "سعر المشاركة للفرد" : "Price per participant"}
-                </p>
-                <p dir="ltr" className="mt-2 font-serif text-4xl">
-                  850₪
-                </p>
-              </div>
-              <div className={`${ar ? "text-right" : ""} sm:flex sm:flex-col sm:justify-end`}>
-                <p className="text-sm text-muted-foreground">
-                  {ar ? "مدة الورشة: حوالي 4 ساعات" : "Workshop duration: about 4 hours"}
-                </p>
-              </div>
+            <div className={ar ? "text-right" : ""}>
+              <p className="text-sm text-muted-foreground">
+                {ar ? "سعر المشاركة للفرد" : "Price per participant"}
+              </p>
+              <p className="mt-2 text-4xl">
+                <WorkshopPrice amount={850} />
+              </p>
             </div>
             <BookingButton workshop={corsetWorkshop} onBook={onBook} className="lg:hidden" />
           </div>

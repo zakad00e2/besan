@@ -4,6 +4,7 @@ import { Globe, Instagram, Mail } from "lucide-react";
 import { siteContactLinks } from "@/features/site-language/site-contact";
 import { useSiteLanguage } from "@/features/site-language/site-language";
 import { getAlternateLocalePath, getPublicPath } from "@/features/seo/site-config";
+import { workshopDiscountPercent } from "@/features/workshop-booking/workshop-booking";
 
 function WhatsAppIcon({ className }: { className?: string }) {
   return (
@@ -110,6 +111,25 @@ export function SiteNav() {
 
   return (
     <header data-testid="site-nav" dir={direction} className="w-full border-b border-foreground/70">
+      <p className="relative isolate overflow-hidden bg-[#a52532] px-4 py-2 text-center text-sm font-normal leading-5 text-white">
+        <span aria-hidden="true" className="workshop-promo-snow">
+          <span className="workshop-promo-snow__drift" />
+          {Array.from({ length: 9 }, (_, index) => (
+            <span
+              key={index}
+              className="workshop-promo-snow__flake"
+              style={{ animationDelay: `-${index * 550}ms` }}
+            />
+          ))}
+        </span>
+        <span className="relative">
+          {locale === "ar" ? (
+            <>خصم <bdi dir="ltr">{workshopDiscountPercent}%</bdi> على جميع اسعار الورشات</>
+          ) : (
+            <>{workshopDiscountPercent}% off all workshop prices</>
+          )}
+        </span>
+      </p>
       <div className="mx-auto grid max-w-[1400px] grid-cols-[1fr_auto] items-center gap-5 px-6 py-3 md:px-10 lg:grid-cols-[1fr_auto_1fr]">
         <a
           href={homePath}
