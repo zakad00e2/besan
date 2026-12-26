@@ -190,7 +190,7 @@ function FirstWorkshop({ onBook }: { onBook: BookWorkshop }) {
     ? [
         {
           title: "أخذ قياسات الجسم",
-          detail: "بتتعلّمي وين تحطّي شريط القياس وكيف تسجّلي القياسات بدقّة لتستخدميها في رسم الباترون.",
+          detail: "كيفية أخذ قياسات بدقة وبأسلوب واضح وعملي.",
         },
         {
           title: "تشكيل القصّة على المانيكان",
@@ -200,11 +200,15 @@ function FirstWorkshop({ onBook }: { onBook: BookWorkshop }) {
           title: "نقل القصّة إلى الورق",
           detail: "بتنقلي الخطوط اللي حدّدتيها على المانيكان للورق، وبتحوّليها لباترون أساسي تقدري تشتغلي عليه لاحقًا.",
         },
+        {
+          title: "تعديل مقاس الباترون",
+          detail: "كيفية تكبير وتصغير الباترون حسب المقاس المطلوب، واستخراج عدة مقاسات من نفس الباترون.",
+        },
       ]
     : [
         {
           title: "Take body measurements",
-          detail: "Learn where to place the tape and how to record accurate measurements for your pattern.",
+          detail: "Learn how to take accurate measurements in a clear, practical way.",
         },
         {
           title: "Shape the design on a dress form",
@@ -213,6 +217,10 @@ function FirstWorkshop({ onBook }: { onBook: BookWorkshop }) {
         {
           title: "Transfer the design to paper",
           detail: "Trace the lines from the dress form onto paper to create a basic pattern you can work from later.",
+        },
+        {
+          title: "Grade the pattern",
+          detail: "Learn how to grade the pattern up or down to the desired size and create multiple sizes from the same base pattern.",
         },
       ];
   return (

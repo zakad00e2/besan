@@ -114,7 +114,7 @@ export function SiteNav() {
       <p className="relative isolate overflow-hidden bg-[#a52532] px-4 py-2 text-center text-sm font-normal leading-5 text-white">
         <span aria-hidden="true" className="workshop-promo-snow">
           <span className="workshop-promo-snow__drift" />
-          {Array.from({ length: 9 }, (_, index) => (
+          {Array.from({ length: 7 }, (_, index) => (
             <span
               key={index}
               className="workshop-promo-snow__flake"
