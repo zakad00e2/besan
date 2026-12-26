@@ -174,7 +174,7 @@ function WorkshopPrice({ amount }: { amount: number }) {
   const discountedAmount = (amount * (100 - workshopDiscountPercent)) / 100;
 
   return (
-    <span dir="ltr" className="inline-flex items-baseline gap-3 font-serif">
+    <span dir="ltr" className={`inline-flex items-baseline gap-3 ${ar ? "font-serif" : "font-sans"}`}>
       <span className="sr-only">{ar ? "السعر الأصلي" : "Original price"}</span>
       <del className="text-base text-muted-foreground">{amount}₪</del>
       <span className="sr-only">{ar ? "السعر بعد الخصم" : "Sale price"}</span>

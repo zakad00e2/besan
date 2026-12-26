@@ -124,9 +124,9 @@ export function SiteNav() {
         </span>
         <span className="relative">
           {locale === "ar" ? (
-            <>خصم <bdi dir="ltr">{workshopDiscountPercent}%</bdi> على جميع اسعار الورشات</>
+            <>خصم <bdi dir="ltr">{workshopDiscountPercent}%</bdi> على اسعار الورشات لفترة محدودة</>
           ) : (
-            <>{workshopDiscountPercent}% off all workshop prices</>
+            <>{workshopDiscountPercent}% off workshop prices for a limited time</>
           )}
         </span>
       </p>
