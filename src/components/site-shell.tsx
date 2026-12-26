@@ -111,7 +111,7 @@ export function SiteNav() {
 
   return (
     <header data-testid="site-nav" dir={direction} className="w-full border-b border-foreground/70">
-      <p className="relative isolate overflow-hidden bg-[#a52532] px-4 py-2 text-center text-sm font-normal leading-5 text-white">
+      <p className="relative isolate overflow-hidden bg-[#5d090d] px-4 py-2 text-center text-sm font-normal leading-5 text-white">
         <span aria-hidden="true" className="workshop-promo-snow">
           <span className="workshop-promo-snow__drift" />
           {Array.from({ length: 7 }, (_, index) => (

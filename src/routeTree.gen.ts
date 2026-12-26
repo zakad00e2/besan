@@ -9,46 +9,26 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as WorkshopsRouteImport } from './routes/workshops'
-import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
-import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
-import { Route as DashboardRouteImport } from './routes/dashboard'
-import { Route as BookCallRouteImport } from './routes/book-call'
-import { Route as AuthRouteImport } from './routes/auth'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as EnIndexRouteImport } from './routes/en/index'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as BookCallRouteImport } from './routes/book-call'
+import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as WorkshopsRouteImport } from './routes/workshops'
 import { Route as DashboardIndexRouteImport } from './routes/dashboard/index'
-import { Route as EnWorkshopsRouteImport } from './routes/en/workshops'
-import { Route as EnBookCallRouteImport } from './routes/en/book-call'
-import { Route as DashboardWorkshopBookingsRouteImport } from './routes/dashboard/workshop-bookings'
-import { Route as DashboardBookingsRouteImport } from './routes/dashboard/bookings'
 import { Route as DashboardAvailabilityRouteImport } from './routes/dashboard/availability'
+import { Route as DashboardBookingsRouteImport } from './routes/dashboard/bookings'
+import { Route as DashboardWorkshopBookingsRouteImport } from './routes/dashboard/workshop-bookings'
+import { Route as EnIndexRouteImport } from './routes/en/index'
+import { Route as EnBookCallRouteImport } from './routes/en/book-call'
+import { Route as EnWorkshopsRouteImport } from './routes/en/workshops'
 import { Route as DashboardCustomersIndexRouteImport } from './routes/dashboard/customers/index'
 import { Route as DashboardCustomersIdRouteImport } from './routes/dashboard/customers/$id'
 
-const WorkshopsRoute = WorkshopsRouteImport.update({
-  id: '/workshops',
-  path: '/workshops',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
-  id: '/sitemap.xml',
-  path: '/sitemap.xml',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
-  id: '/robots.txt',
-  path: '/robots.txt',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DashboardRoute = DashboardRouteImport.update({
-  id: '/dashboard',
-  path: '/dashboard',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const BookCallRoute = BookCallRouteImport.update({
-  id: '/book-call',
-  path: '/book-call',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthRoute = AuthRouteImport.update({
@@ -56,14 +36,29 @@ const AuthRoute = AuthRouteImport.update({
   path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const BookCallRoute = BookCallRouteImport.update({
+  id: '/book-call',
+  path: '/book-call',
   getParentRoute: () => rootRouteImport,
 } as any)
-const EnIndexRoute = EnIndexRouteImport.update({
-  id: '/en/',
-  path: '/en/',
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
+  id: '/robots.txt',
+  path: '/robots.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkshopsRoute = WorkshopsRouteImport.update({
+  id: '/workshops',
+  path: '/workshops',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DashboardIndexRoute = DashboardIndexRouteImport.update({
@@ -71,15 +66,15 @@ const DashboardIndexRoute = DashboardIndexRouteImport.update({
   path: '/',
   getParentRoute: () => DashboardRoute,
 } as any)
-const EnWorkshopsRoute = EnWorkshopsRouteImport.update({
-  id: '/en/workshops',
-  path: '/en/workshops',
-  getParentRoute: () => rootRouteImport,
+const DashboardAvailabilityRoute = DashboardAvailabilityRouteImport.update({
+  id: '/availability',
+  path: '/availability',
+  getParentRoute: () => DashboardRoute,
 } as any)
-const EnBookCallRoute = EnBookCallRouteImport.update({
-  id: '/en/book-call',
-  path: '/en/book-call',
-  getParentRoute: () => rootRouteImport,
+const DashboardBookingsRoute = DashboardBookingsRouteImport.update({
+  id: '/bookings',
+  path: '/bookings',
+  getParentRoute: () => DashboardRoute,
 } as any)
 const DashboardWorkshopBookingsRoute =
   DashboardWorkshopBookingsRouteImport.update({
@@ -87,15 +82,20 @@ const DashboardWorkshopBookingsRoute =
     path: '/workshop-bookings',
     getParentRoute: () => DashboardRoute,
   } as any)
-const DashboardBookingsRoute = DashboardBookingsRouteImport.update({
-  id: '/bookings',
-  path: '/bookings',
-  getParentRoute: () => DashboardRoute,
+const EnIndexRoute = EnIndexRouteImport.update({
+  id: '/en/',
+  path: '/en/',
+  getParentRoute: () => rootRouteImport,
 } as any)
-const DashboardAvailabilityRoute = DashboardAvailabilityRouteImport.update({
-  id: '/availability',
-  path: '/availability',
-  getParentRoute: () => DashboardRoute,
+const EnBookCallRoute = EnBookCallRouteImport.update({
+  id: '/en/book-call',
+  path: '/en/book-call',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnWorkshopsRoute = EnWorkshopsRouteImport.update({
+  id: '/en/workshops',
+  path: '/en/workshops',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const DashboardCustomersIndexRoute = DashboardCustomersIndexRouteImport.update({
   id: '/customers/',
@@ -233,39 +233,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/workshops': {
-      id: '/workshops'
-      path: '/workshops'
-      fullPath: '/workshops'
-      preLoaderRoute: typeof WorkshopsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sitemap.xml': {
-      id: '/sitemap.xml'
-      path: '/sitemap.xml'
-      fullPath: '/sitemap.xml'
-      preLoaderRoute: typeof SitemapDotxmlRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/robots.txt': {
-      id: '/robots.txt'
-      path: '/robots.txt'
-      fullPath: '/robots.txt'
-      preLoaderRoute: typeof RobotsDottxtRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/dashboard': {
-      id: '/dashboard'
-      path: '/dashboard'
-      fullPath: '/dashboard'
-      preLoaderRoute: typeof DashboardRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/book-call': {
-      id: '/book-call'
-      path: '/book-call'
-      fullPath: '/book-call'
-      preLoaderRoute: typeof BookCallRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/auth': {
@@ -275,18 +247,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/book-call': {
+      id: '/book-call'
+      path: '/book-call'
+      fullPath: '/book-call'
+      preLoaderRoute: typeof BookCallRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/en/': {
-      id: '/en/'
-      path: '/en'
-      fullPath: '/en/'
-      preLoaderRoute: typeof EnIndexRouteImport
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/robots.txt': {
+      id: '/robots.txt'
+      path: '/robots.txt'
+      fullPath: '/robots.txt'
+      preLoaderRoute: typeof RobotsDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/workshops': {
+      id: '/workshops'
+      path: '/workshops'
+      fullPath: '/workshops'
+      preLoaderRoute: typeof WorkshopsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/dashboard/': {
@@ -296,25 +289,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardIndexRouteImport
       parentRoute: typeof DashboardRoute
     }
-    '/en/workshops': {
-      id: '/en/workshops'
-      path: '/en/workshops'
-      fullPath: '/en/workshops'
-      preLoaderRoute: typeof EnWorkshopsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/en/book-call': {
-      id: '/en/book-call'
-      path: '/en/book-call'
-      fullPath: '/en/book-call'
-      preLoaderRoute: typeof EnBookCallRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/dashboard/workshop-bookings': {
-      id: '/dashboard/workshop-bookings'
-      path: '/workshop-bookings'
-      fullPath: '/dashboard/workshop-bookings'
-      preLoaderRoute: typeof DashboardWorkshopBookingsRouteImport
+    '/dashboard/availability': {
+      id: '/dashboard/availability'
+      path: '/availability'
+      fullPath: '/dashboard/availability'
+      preLoaderRoute: typeof DashboardAvailabilityRouteImport
       parentRoute: typeof DashboardRoute
     }
     '/dashboard/bookings': {
@@ -324,12 +303,33 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardBookingsRouteImport
       parentRoute: typeof DashboardRoute
     }
-    '/dashboard/availability': {
-      id: '/dashboard/availability'
-      path: '/availability'
-      fullPath: '/dashboard/availability'
-      preLoaderRoute: typeof DashboardAvailabilityRouteImport
+    '/dashboard/workshop-bookings': {
+      id: '/dashboard/workshop-bookings'
+      path: '/workshop-bookings'
+      fullPath: '/dashboard/workshop-bookings'
+      preLoaderRoute: typeof DashboardWorkshopBookingsRouteImport
       parentRoute: typeof DashboardRoute
+    }
+    '/en/': {
+      id: '/en/'
+      path: '/en'
+      fullPath: '/en/'
+      preLoaderRoute: typeof EnIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/book-call': {
+      id: '/en/book-call'
+      path: '/en/book-call'
+      fullPath: '/en/book-call'
+      preLoaderRoute: typeof EnBookCallRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/workshops': {
+      id: '/en/workshops'
+      path: '/en/workshops'
+      fullPath: '/en/workshops'
+      preLoaderRoute: typeof EnWorkshopsRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/dashboard/customers/': {
       id: '/dashboard/customers/'
