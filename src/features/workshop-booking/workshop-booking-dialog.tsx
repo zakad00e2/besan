@@ -45,6 +45,7 @@ export function WorkshopBookingDialog({ workshop, onOpenChange }: WorkshopBookin
         "pattern-foundation": "أساسيات الباترون",
         "mini-course": "كورس بناء الكورسيه",
         "corset-workshop": "ورشة هدية",
+        "moodboard-workshop": "ورشة لوحة الإلهام",
       }[workshop?.id ?? ""] ?? workshop?.name)
     : workshop?.name;
   const customerChoosesDate = customerSelectsWorkshopDate(workshop?.id ?? "");

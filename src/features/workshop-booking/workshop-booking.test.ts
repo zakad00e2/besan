@@ -50,6 +50,7 @@ describe("parseWorkshopBookingInput", () => {
   it.each([
     ["pattern-foundation", "Pattern foundation"],
     ["mini-course", "Private mini course"],
+    ["moodboard-workshop", "Moodboard Workshop"],
   ])("normalizes a customer date to null for %s", (workshopId, workshopName) => {
     expect(
       parseWorkshopBookingInput(
@@ -80,7 +81,6 @@ describe("parseWorkshopBookingInput", () => {
         new Date("2026-07-12T08:00:00Z"),
       ),
     ).toMatchObject({ success: false, errors: { workshop: "Choose a valid workshop." } });
-    expect(workshopOptions).toHaveLength(3);
   });
 
   it("rejects a mobile number shorter than seven characters after normalization", () => {

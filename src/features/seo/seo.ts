@@ -15,7 +15,7 @@ const SEO_COPY = {
     workshops: {
       title: "ورش خياطة وباترون في سخنين | بيسان خلايلة",
       description:
-        "ورش خياطة وباترون عملية مع بيسان خلايلة في سخنين، تشمل أخذ القياسات، رسم الباترون، خياطة الكورسيه، ودورات أتيليه خاصة.",
+        "ورش عملية مع بيسان خلايلة في سخنين، تشمل إعداد لوحة إلهام لمجموعة أزياء، وأخذ القياسات، ورسم الباترون، وخياطة الكورسيه.",
       imageAlt: "ورشة خياطة وباترون في أتيليه بيسان خلايلة",
     },
     bookCall: {
@@ -35,7 +35,7 @@ const SEO_COPY = {
     workshops: {
       title: "Sewing & Pattern Workshops in Sakhnin | Besan Khalaily",
       description:
-        "Practical sewing and pattern workshops in Sakhnin covering measurements, drafting, corset construction, and private atelier courses.",
+        "Hands-on atelier workshops in Sakhnin covering fashion moodboards, measurements, pattern drafting, and corset construction.",
       imageAlt: "Sewing and pattern workshop at Besan Khalaily atelier",
     },
     bookCall: {

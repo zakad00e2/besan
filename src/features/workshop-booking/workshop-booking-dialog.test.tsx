@@ -125,12 +125,12 @@ describe("WorkshopBookingDialog", () => {
     expect(screen.getByLabelText("Full name")).toBeTruthy();
   });
 
-  it("shows a real confirmation after persistence succeeds", async () => {
+  it.each([workshop, workshopOptions[3]])("confirms a saved $name booking", async (option) => {
     vi.mocked(submitWorkshopBooking).mockResolvedValue({
       success: true,
       bookingId: "workshop-booking-1",
     });
-    render(<WorkshopBookingDialog workshop={workshop} onOpenChange={() => undefined} />);
+    render(<WorkshopBookingDialog workshop={option} onOpenChange={() => undefined} />);
 
     fillValidForm();
     fireEvent.click(screen.getByRole("button", { name: "Send booking request" }));
@@ -142,7 +142,7 @@ describe("WorkshopBookingDialog", () => {
     expect(success?.className).toContain("motion-state-enter");
     expect(submitWorkshopBooking).toHaveBeenCalledWith({
       data: expect.objectContaining({
-        workshopId: "mini-course",
+        workshopId: option.id,
         fullName: "Noor Al-Hashemi",
         participants: 3,
         date: null,

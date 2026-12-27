@@ -16,7 +16,7 @@ describe("page motion contracts", () => {
   it("uses pointer-gated editorial image hooks on every workshop card", () => {
     const source = read("src/routes/workshops.tsx");
 
-    expect(source.match(/editorial-image/g)?.length).toBe(3);
+    expect(source.match(/editorial-image/g)?.length).toBe(4);
     expect(source).not.toContain("duration-500 group-hover:grayscale-0");
   });
 
